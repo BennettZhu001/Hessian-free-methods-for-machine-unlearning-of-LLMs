@@ -1,0 +1,115 @@
+{
+  "ridge": 1.0,
+  "seed": 0,
+  "records": 400,
+  "tokens": 12192,
+  "parameters": 262144,
+  "full_fit_products": 98.0,
+  "cosine_with_previous_solution": 0.029085610061883926,
+  "error_targets": [
+    0.1,
+    0.01,
+    0.001
+  ],
+  "solvers": [
+    {
+      "solver": "plain CG",
+      "products": [
+        15.0,
+        27.0,
+        38.0
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "plain CG, previous solution as warm start",
+      "products": [
+        16,
+        28,
+        39
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 2, exact diagonal, power 0.5, zero start",
+      "products": [
+        10.0,
+        26.0,
+        41.0
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 2, exact diagonal, power 0.75, zero start",
+      "products": [
+        10.0,
+        33.0,
+        58.0
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 2, exact diagonal, power 1.0, zero start",
+      "products": [
+        11.0,
+        45.0,
+        90.0
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 2, sampled diagonal, power 0.75, zero start",
+      "products": [
+        10.0,
+        33.0,
+        60.0
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 3, predictor on 10% of tokens",
+      "products": [
+        11.199094277480071,
+        25.19909427748007,
+        37.19909427748007
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 3, recycled curvature",
+      "products": [
+        6.0,
+        11.0,
+        16.0
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 3, predictor on 10% of tokens + recycled curvature",
+      "products": [
+        5.899629477150938,
+        10.899629477150938,
+        15.899629477150938
+      ],
+      "setup_products": 0.0
+    },
+    {
+      "solver": "Algorithm 1, rank 100",
+      "products": [
+        5.0,
+        9.0,
+        13.0
+      ],
+      "setup_products": 100.0
+    },
+    {
+      "solver": "Algorithm 1, rank 200",
+      "products": [
+        4.0,
+        7.0,
+        10.0
+      ],
+      "setup_products": 200.0
+    }
+  ]
+}

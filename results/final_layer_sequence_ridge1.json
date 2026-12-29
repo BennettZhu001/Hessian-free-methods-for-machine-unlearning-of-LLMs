@@ -1,0 +1,319 @@
+{
+  "ridge": 1.0,
+  "gate": 0.001,
+  "seed": 0,
+  "tokens": 12192,
+  "parameters": 262144,
+  "requests": [
+    44,
+    214,
+    287,
+    174,
+    155
+  ],
+  "refit_from_zero_products": {
+    "plain CG": 113.0,
+    "recycled curvature": 105.0
+  },
+  "kl_if_nothing_is_deleted": {
+    "deleted": 0.004475511249481718,
+    "retained": 0.00015753477861689492
+  },
+  "solvers": [
+    {
+      "solver": "plain CG",
+      "setup_products": 0.0,
+      "products_per_deletion": [
+        61.0,
+        64.0,
+        60.0,
+        67.0,
+        62.0
+      ],
+      "all_converged": true,
+      "kl_to_refit": {
+        "deleted": 8.21636688253644e-13,
+        "retained": 6.282503416280966e-13
+      },
+      "seconds": 17.49015843699999,
+      "deletions": [
+        {
+          "record": 44,
+          "newton_steps": 3,
+          "products": 61.0,
+          "scaled_gradient_norm": 0.00012212019646540284,
+          "converged": true,
+          "seconds": 3.3560137890000306
+        },
+        {
+          "record": 214,
+          "newton_steps": 3,
+          "products": 64.0,
+          "scaled_gradient_norm": 0.00012414254888426512,
+          "converged": true,
+          "seconds": 3.605908922000026
+        },
+        {
+          "record": 287,
+          "newton_steps": 3,
+          "products": 60.0,
+          "scaled_gradient_norm": 0.00040296558290719986,
+          "converged": true,
+          "seconds": 3.5602695529998982
+        },
+        {
+          "record": 174,
+          "newton_steps": 3,
+          "products": 67.0,
+          "scaled_gradient_norm": 9.821650019148365e-05,
+          "converged": true,
+          "seconds": 3.5338321199999427
+        },
+        {
+          "record": 155,
+          "newton_steps": 3,
+          "products": 62.0,
+          "scaled_gradient_norm": 0.0005259376484900713,
+          "converged": true,
+          "seconds": 3.227769426000009
+        }
+      ]
+    },
+    {
+      "solver": "Algorithm 1, rank 200",
+      "setup_products": 200.0,
+      "products_per_deletion": [
+        14.0,
+        15.0,
+        16.0,
+        16.0,
+        16.0
+      ],
+      "all_converged": true,
+      "kl_to_refit": {
+        "deleted": 6.18321462638598e-14,
+        "retained": 5.296192874270104e-14
+      },
+      "seconds": 20.534207730999924,
+      "deletions": [
+        {
+          "record": 44,
+          "newton_steps": 3,
+          "products": 14.0,
+          "scaled_gradient_norm": 9.45450592553243e-05,
+          "converged": true,
+          "seconds": 1.4751394620000156
+        },
+        {
+          "record": 214,
+          "newton_steps": 3,
+          "products": 15.0,
+          "scaled_gradient_norm": 8.471629553241655e-05,
+          "converged": true,
+          "seconds": 1.4499931249999918
+        },
+        {
+          "record": 287,
+          "newton_steps": 3,
+          "products": 16.0,
+          "scaled_gradient_norm": 7.954539614729583e-05,
+          "converged": true,
+          "seconds": 1.4043816509999942
+        },
+        {
+          "record": 174,
+          "newton_steps": 3,
+          "products": 16.0,
+          "scaled_gradient_norm": 8.687259105499834e-05,
+          "converged": true,
+          "seconds": 1.416198441000006
+        },
+        {
+          "record": 155,
+          "newton_steps": 3,
+          "products": 16.0,
+          "scaled_gradient_norm": 0.00011196050036232919,
+          "converged": true,
+          "seconds": 1.3973335950000774
+        }
+      ]
+    },
+    {
+      "solver": "Algorithm 2, exact diagonal, power 0.75",
+      "setup_products": 0.0,
+      "products_per_deletion": [
+        85.0,
+        97.0,
+        91.0,
+        101.0,
+        104.0
+      ],
+      "all_converged": true,
+      "kl_to_refit": {
+        "deleted": 9.850826838425712e-14,
+        "retained": 7.937174601886898e-14
+      },
+      "seconds": 30.87146806999999,
+      "deletions": [
+        {
+          "record": 44,
+          "newton_steps": 3,
+          "products": 85.0,
+          "scaled_gradient_norm": 0.00010910944547504187,
+          "converged": true,
+          "seconds": 4.598774547000062
+        },
+        {
+          "record": 214,
+          "newton_steps": 3,
+          "products": 97.0,
+          "scaled_gradient_norm": 0.00011681405158014968,
+          "converged": true,
+          "seconds": 5.145831644000054
+        },
+        {
+          "record": 287,
+          "newton_steps": 3,
+          "products": 91.0,
+          "scaled_gradient_norm": 0.0003870041691698134,
+          "converged": true,
+          "seconds": 6.539323180999986
+        },
+        {
+          "record": 174,
+          "newton_steps": 3,
+          "products": 101.0,
+          "scaled_gradient_norm": 0.00011254609125899151,
+          "converged": true,
+          "seconds": 7.222351156000059
+        },
+        {
+          "record": 155,
+          "newton_steps": 3,
+          "products": 104.0,
+          "scaled_gradient_norm": 0.00011419749353080988,
+          "converged": true,
+          "seconds": 7.144330023000066
+        }
+      ]
+    },
+    {
+      "solver": "Algorithm 3, recycled curvature",
+      "setup_products": 0.0,
+      "products_per_deletion": [
+        40.0,
+        24.0,
+        23.0,
+        21.0,
+        19.0
+      ],
+      "all_converged": true,
+      "kl_to_refit": {
+        "deleted": 5.76399621722465e-14,
+        "retained": 5.109863728329735e-14
+      },
+      "seconds": 19.79850204200011,
+      "deletions": [
+        {
+          "record": 44,
+          "newton_steps": 3,
+          "products": 40.0,
+          "scaled_gradient_norm": 0.00011250604438828304,
+          "converged": true,
+          "seconds": 4.087694284000008
+        },
+        {
+          "record": 214,
+          "newton_steps": 3,
+          "products": 24.0,
+          "scaled_gradient_norm": 7.081463263602927e-05,
+          "converged": true,
+          "seconds": 3.252287797000008
+        },
+        {
+          "record": 287,
+          "newton_steps": 3,
+          "products": 23.0,
+          "scaled_gradient_norm": 9.253514144802466e-05,
+          "converged": true,
+          "seconds": 3.4861405959999274
+        },
+        {
+          "record": 174,
+          "newton_steps": 3,
+          "products": 21.0,
+          "scaled_gradient_norm": 6.503400072688237e-05,
+          "converged": true,
+          "seconds": 4.495031519000008
+        },
+        {
+          "record": 155,
+          "newton_steps": 3,
+          "products": 19.0,
+          "scaled_gradient_norm": 6.915695848874748e-05,
+          "converged": true,
+          "seconds": 4.261902290999956
+        }
+      ]
+    },
+    {
+      "solver": "Algorithm 3, predictor on 10% of tokens + recycled curvature",
+      "setup_products": 0.0,
+      "products_per_deletion": [
+        38.500000000000014,
+        24.898806093042417,
+        24.697993228177396,
+        23.398211772497717,
+        21.099999999999994
+      ],
+      "all_converged": true,
+      "kl_to_refit": {
+        "deleted": 6.381019239293461e-14,
+        "retained": 7.237682692242551e-14
+      },
+      "seconds": 15.919361234000007,
+      "deletions": [
+        {
+          "record": 44,
+          "newton_steps": 3,
+          "products": 38.500000000000014,
+          "scaled_gradient_norm": 0.0001189551257994026,
+          "converged": true,
+          "seconds": 2.593270966999853
+        },
+        {
+          "record": 214,
+          "newton_steps": 3,
+          "products": 24.898806093042417,
+          "scaled_gradient_norm": 0.00011321732745273039,
+          "converged": true,
+          "seconds": 2.44089742999995
+        },
+        {
+          "record": 287,
+          "newton_steps": 3,
+          "products": 24.697993228177396,
+          "scaled_gradient_norm": 9.211350698024035e-05,
+          "converged": true,
+          "seconds": 3.0430061130000468
+        },
+        {
+          "record": 174,
+          "newton_steps": 3,
+          "products": 23.398211772497717,
+          "scaled_gradient_norm": 7.053216540953144e-05,
+          "converged": true,
+          "seconds": 3.5591508249999606
+        },
+        {
+          "record": 155,
+          "newton_steps": 3,
+          "products": 21.099999999999994,
+          "scaled_gradient_norm": 0.00011110546620329842,
+          "converged": true,
+          "seconds": 4.036221241000021
+        }
+      ]
+    }
+  ]
+}
