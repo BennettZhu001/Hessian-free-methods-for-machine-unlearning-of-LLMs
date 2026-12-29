@@ -14,6 +14,7 @@ dependencies = ["torch>=2.1"]
 
 [project.optional-dependencies]
 test = ["pytest>=7.4", "ruff>=0.6"]
+qwen = ["transformers>=4.56"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -3,13 +3,15 @@
 An auditable progression from a tiny reference experiment to distributed,
 parameter-efficient **Hessian-free approximate machine unlearning**.
 
-The repository now contains two deliberately separate tracks:
+The repository now contains three deliberately separate tracks:
 
 - **Tiny reference:** a one-block, single-head transformer for inspecting every
   Hessian-vector product and comparing directly with retraining.
 - **1M milestone:** a 1,165,504-parameter, four-layer transformer; DDP training;
   sequential deletion requests; a rank-eight LoRA update; distributed HVPs;
   memory and throughput instrumentation; and a recovery fine-tuning audit.
+- **Final layer of Qwen3-0.6B:** three Newton-PCG algorithms for a sequence of
+  deletions, compared on a frozen public model where exact retraining is unique.
 
 The 1M path is implemented and CPU-smoke-testable. No RTX 5090 measurements are
 claimed until the checked-in two-GPU configuration is run on that hardware and
@@ -53,6 +55,26 @@ The output records exact GPU identities, PyTorch version, tokens/second,
 per-rank peak CUDA memory, every CG residual trace, predictive KL to final
 retraining, and the result of an adapter recovery attack. See
 [`docs/scaling.md`](docs/scaling.md) for design choices and limitations.
+
+## Sequential deletion from the final layer of Qwen3-0.6B
+
+Only a correction to the final softmax layer is trained, so the problem is strictly
+convex and every algorithm can be checked against exact refitting:
+
+1. PCG with the inverse Hessian at the original solution, updated by Woodbury, or its
+   low-rank version;
+2. PCG with a Gauss-Newton diagonal; and
+3. a mini-batch predictor with a full-data corrector and recycled curvature.
+
+```bash
+python scripts/compare_final_layer_solvers.py --ridge 0.1 --ranks 20
+python scripts/run_final_layer_sequence.py --ridge 0.1 \
+  --solvers plain algorithm1-exact algorithm2 algorithm3
+```
+
+These commands use a small synthetic problem and need no download. See
+[`docs/final_layer_algorithms.md`](docs/final_layer_algorithms.md) for the Qwen3
+commands, results, and limitations.
 
 ## Tiny reference experiment
 
@@ -148,9 +170,15 @@ src/tiny_unlearning/scalable_model.py  configurable multi-head transformer + LoR
 src/tiny_unlearning/sequential_data.py sequential deletion-request corpus
 src/tiny_unlearning/distributed.py     DDP, distributed HVPs, and profiling
 src/tiny_unlearning/scalable_experiment.py  1M end-to-end experiment
+src/tiny_unlearning/final_layer.py     final-layer softmax model and its curvature
+src/tiny_unlearning/pcg.py             PCG and diagonal, low-rank, recycled curvature
+src/tiny_unlearning/deletion_solvers.py  Algorithms 1 to 3 and the deletion loop
 scripts/run_experiment.py         command-line entry point
 scripts/run_scalable_experiment.py  single- or multi-process scale entry point
 scripts/benchmark_1v2_5090.sh     matched-global-batch scaling benchmark
+scripts/extract_final_layer_features.py  frozen Qwen3 hidden states for TOFU answers
+scripts/compare_final_layer_solvers.py   cost of one deletion for each solver
+scripts/run_final_layer_sequence.py      deletions in a row, against exact refitting
 configs/                          CPU smoke and 1x/2x RTX 5090 configurations
 tests/                            numerical unit and integration tests
 ```
@@ -164,8 +192,9 @@ pytest -q
 
 The numerical tests check CG against a direct linear solve, HVPs against an
 explicit Hessian on a quadratic, causal masking, LoRA initialization and
-parameter selection, sequential dataset semantics, both end-to-end paths, and
-the parameter count of the 1M preset. GitHub Actions runs tests and Ruff checks.
+parameter selection, sequential dataset semantics, all end-to-end paths, and
+the parameter count of the 1M preset. For the final-layer track they also check the
+Woodbury downdate against a direct inverse and every algorithm against exact refitting. GitHub Actions runs tests and Ruff checks.
 
 ## Scope and next steps
 
